@@ -35,6 +35,7 @@
 #include "ccl/public/gui/framework/iform.h"
 #include "ccl/public/gui/framework/iview.h"
 #include "ccl/public/gui/framework/imenu.h"
+#include "ccl/public/gui/framework/iprogressdialog.h"
 #include "ccl/public/gui/graphics/igraphics.h"
 #include "ccl/public/gui/graphics/iimage.h"
 #include "ccl/public/gui/iparameter.h"
@@ -43,6 +44,7 @@
 #include "ccl/public/storage/iurl.h"
 #include "ccl/public/storage/filetype.h"
 #include "ccl/public/system/isysteminfo.h"
+#include "ccl/public/base/iprogress.h"
 #include "ccl/public/gui/commanddispatch.h"
 
 #include "ccl/public/plugservices.h"
@@ -77,6 +79,7 @@ public:
 		kDefaultPrinter,
 		
 		kSelectFont,
+		kProgressDialog,
 		kTransparentDialog,
 		kTransparentWindow,
 		kMenu
@@ -96,7 +99,7 @@ public:
 
 		paramList.addParam ("openfile", kOpenFile);
 		paramList.addParam ("selectfolder", kSelectFolder);
-		
+				
 		paramList.addParam ("pagesetup", kPageSetup);
 		paramList.addParam ("printjob", kPrintJob);
 		paramList.addParam ("printjobsilent", kPrintJobSilent);
@@ -104,10 +107,16 @@ public:
 		paramList.addParam ("defaultprinter", kDefaultPrinter);
 		
 		paramList.addParam ("selectFont", kSelectFont);		
+		paramList.addParam ("progressDialog", kProgressDialog);
 		paramList.addParam ("transparentDialog", kTransparentDialog);
 		paramList.addParam ("transparentWindow", kTransparentWindow);
 
 		paramList.addMenu ("menu", kMenu);
+	}
+
+	~DialogsDemo ()
+	{
+		closeProgressDialog ();
 	}
 
 	tbool CCL_API paramChanged (IParameter* param) override
@@ -133,6 +142,7 @@ public:
 
 		case kSelectFont : selectFont (); break;
 		case kTransparentDialog : showTransparentDialog (); break;
+		case kProgressDialog : showProgressDialog (); break;
 		case kTransparentWindow : toggleTransparentWindow (); break;
 		}
 		return true;
@@ -149,6 +159,8 @@ public:
 	void showDefaultPrinter ();
 	void selectFont ();
 	void showTransparentDialog ();
+	void showProgressDialog ();
+	void closeProgressDialog ();
 	void toggleTransparentWindow ();
 
 	// DemoComponent
@@ -157,6 +169,7 @@ public:
 private:
 	ObservedPtr<IForm> transparentWindowForm;
 	ImageSelector* imageSelector;
+	AutoPtr<IProgressDialog> progressDialog;
 };
 
 //////////////////////////////////////////////////////////////////////////////////////////////////
@@ -485,6 +498,31 @@ void DialogsDemo::showTransparentDialog ()
 
 //////////////////////////////////////////////////////////////////////////////////////////////////
 
+void DialogsDemo::showProgressDialog ()
+{
+	if(!progressDialog)
+	{
+		progressDialog = ccl_new<IProgressDialog> (ClassID::ProgressDialog);
+		ISubject::addObserver (progressDialog, this);
+		UnknownPtr<IProgressNotify> (progressDialog)->beginProgress ();
+		UnknownPtr<IProgressNotify> (progressDialog)->updateAnimated ();
+	}
+}
+
+//////////////////////////////////////////////////////////////////////////////////////////////////
+
+void DialogsDemo::closeProgressDialog ()
+{
+	if(progressDialog)
+	{
+		UnknownPtr<IProgressNotify> (progressDialog)->endProgress ();
+		ISubject::removeObserver (progressDialog, this);
+		progressDialog.release ();
+	}
+}
+
+//////////////////////////////////////////////////////////////////////////////////////////////////
+
 void DialogsDemo::toggleTransparentWindow ()
 {
 	if(transparentWindowForm)
@@ -507,7 +545,11 @@ void DialogsDemo::toggleTransparentWindow ()
 
 void CCL_API DialogsDemo::notify (ISubject* subject, MessageRef msg)
 {
-	if(msg == IParameter::kExtendMenu)
+	if(msg == IProgressDialog::kCancelButtonHit)
+	{
+		closeProgressDialog ();
+	}
+	else if(msg == IParameter::kExtendMenu)
 	{
 		UnknownPtr<IMenu> menu (msg[0]);
 		if(menu)

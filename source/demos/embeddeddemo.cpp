@@ -320,8 +320,9 @@ bool EmbeddedGraphicsView::onKeyDown (const KeyEvent& event)
 		//CCL_PRINTF ("Navigate focus %s\n", isNext ? "next" : "previous")
 		Core::Portable::VirtualKeyEvent e (isNext ? Core::Portable::VirtualKeyEvent::kNext : Core::Portable::VirtualKeyEvent::kPrev);
 		coreView->onKeyInput (e);
+		return true;
 	}
-	return true;
+	return SuperClass::onKeyDown (event);
 }
 
 //************************************************************************************************

@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Skin>
 	<Styles>
-		<Style name="Button3State" inherit="Standard.Button">
-			<Image name="background.image" image="Button3State"/>
+		<Style name="Button3State">
+			<?not:defined legacy-styles-enabled?>
+				<Color name="value.color"		color="black"/>
+				<Image name="background.image" image="Button3State"/>
+			<?defined?>
+			<?defined legacy-styles-enabled?>
+				<Color name="textcolor"		color="black"/>
+				<Image name="background" image="Button3State"/>
+			<?defined?>
 		</Style>
 	</Styles>
 	
@@ -11,33 +18,33 @@
 	</Resources>
 	
 	<Shapes>
-		<Shape name="Button3StateShape">
+		<Shape name="Button3StateShape" style="scale">
 			<Shape name="normal">
-				<Rectangle size="0,0,28,32" style="fill" Brush.color="hsl(0,100,50,25)"/>
+				<Rectangle size="0,0,28,32" style="fill tiled stroke" Brush.color="hsl(0,100,50,25)" Pen.color="hsl(0,100,50,50)" radius="3"/>
 			</Shape>
 			<Shape name="mouseover">
-				<Rectangle size="0,0,28,32" style="fill" Brush.color="hsl(0,100,50,50)"/>
+				<Rectangle size="0,0,28,32" style="fill tiled stroke" Brush.color="hsl(0,100,50,50)" Pen.color="hsl(0,100,50,50)" radius="3"/>
 			</Shape>
 			<Shape name="pressed">
-				<Rectangle size="0,0,28,32" style="fill" Brush.color="hsl(0,100,50,25)"/>
+				<Rectangle size="0,0,28,32" style="fill tiled stroke" Brush.color="hsl(0,100,50,25)" Pen.color="hsl(0,100,50,50)" radius="3"/>
 			</Shape>
 			<Shape name="normal1">
-				<Rectangle size="0,0,28,32" style="fill" Brush.color="hsl(56,100,50,25)"/>
+				<Rectangle size="0,0,28,32" style="fill tiled stroke" Brush.color="hsl(56,100,50,25)" Pen.color="hsl(56,100,50,50)" radius="3"/>
 			</Shape>
 			<Shape name="mouseover1">
-				<Rectangle size="0,0,28,32" style="fill" Brush.color="hsl(56,100,50,50)"/>
+				<Rectangle size="0,0,28,32" style="fill tiled stroke" Brush.color="hsl(56,100,50,50)" Pen.color="hsl(56,100,50,50)" radius="3"/>
 			</Shape>
 			<Shape name="pressed1">
-				<Rectangle size="0,0,28,32" style="fill" Brush.color="hsl(56,100,50,25)"/>
+				<Rectangle size="0,0,28,32" style="fill tiled stroke" Brush.color="hsl(56,100,50,25)" Pen.color="hsl(56,100,50,50)" radius="3"/>
 			</Shape>
 			<Shape name="normal2">
-				<Rectangle size="0,0,28,32" style="fill" Brush.color="hsl(107,100,50,25)"/>
+				<Rectangle size="0,0,28,32" style="fill tiled stroke" Brush.color="hsl(107,100,50,25)" Pen.color="hsl(107,100,50,50)" radius="3"/>
 			</Shape>
 			<Shape name="mouseover2">
-				<Rectangle size="0,0,28,32" style="fill" Brush.color="hsl(107,100,50,50)"/>
+				<Rectangle size="0,0,28,32" style="fill tiled stroke" Brush.color="hsl(107,100,50,50)" Pen.color="hsl(107,100,50,50)" radius="3"/>
 			</Shape>
 			<Shape name="pressed2">
-				<Rectangle size="0,0,28,32" style="fill" Brush.color="hsl(107,100,50,25)"/>
+				<Rectangle size="0,0,28,32" style="fill tiled stroke" Brush.color="hsl(107,100,50,25)" Pen.color="hsl(107,100,50,50)" radius="3"/>
 			</Shape>
 		</Shape>
 	</Shapes>
@@ -99,7 +106,7 @@
 						<Horizontal margin="0" attach="left right">
 							<Space attach="left right"/>
 							<Toggle title="Toggle" name="bool"/>
-							<MultiToggle titlename="list" name="list" style="Button3State"/>
+							<MultiToggle titlename="list" name="list" width="$Theme.ButtonWidth" height="$Theme.ButtonHeight" style="Button3State"/>
 							<Space attach="left right"/>
 						</Horizontal>
 					</Vertical>

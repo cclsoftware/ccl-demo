@@ -63,6 +63,7 @@
 						<Label title="Test Dialogs"/>
 						<Button size="0,0,150,30"	name="selectFont"		title="Select Font" />
 						<Button size="0,0,150,30"	name="transparentDialog"	title="Transparent Dialog" />
+						<Button size="0,0,150,30"	name="progressDialog"	title="Progress Dialog" />
 						<Toggle size="0,0,150,30"	name="transparentWindow"	title="Transparent Window" />
 
 						<Button size="0,0,150,30" title="Compact Menu">

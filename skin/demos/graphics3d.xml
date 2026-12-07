@@ -25,7 +25,7 @@
 				<if defined="$title">
 					<Label title="$title" attach="vcenter" width="35"/>
 				</if>
-				<ValueBox name="$param" attach="vcenter" width="50"/>
+				<ValueBox name="$param" attach="vcenter" width="55"/>
 				<!--
 				<Slider name="$param" options="horizontal" width="200" attach="vcenter left right"/>
 				-->
@@ -57,7 +57,7 @@
 		</Form>
 
 		<Form name="Graphics3DControls" options="transparent" attach="left right">
-			<Vertical margin="0" spacing="5" width="300" sizelimits="-1,-1,500,-1" options="unifysizes" attach="left right">
+			<Vertical margin="0" spacing="10" width="300" sizelimits="-1,-1,500,-1" options="unifysizes" attach="left right">
 
 				<Label title="Visibility"/>
 				<SwipeBox target="CheckBox" attach="left right">
@@ -66,7 +66,7 @@
 						<using controller="DemoSceneComponent">
 							<CheckBox name="outlineCube" title="Outline Cube" attach="left right"/>
 							<CheckBox name="grid" title="Grid" attach="left right"/>
-							<CheckBox name="transparentCube" title="Transparent Cube" attach="left right"/>
+							<CheckBox name="transparentCube" title="Alpha Cube" attach="left right"/>
 							<CheckBox name="billboard" title="Billboard" attach="left right"/>
 							<CheckBox name="sphere" title="Sphere" attach="left right"/>
 							<CheckBox name="textBillboard" title="Text Billboard" attach="left right"/>
@@ -75,17 +75,16 @@
 						</using>
 					</Table>
 				</SwipeBox>
-
 				<using controller="DemoSceneComponent">
 					<Horizontal margin="0">
 						<Vertical margin="0">
-							<Label title="Camera Position"/>
+							<Label title="Position"/>
 							<define title="X:" param="cameraPosX"><View name="Graphics3DControl" attach="left right"/></define>
 							<define title="Y:" param="cameraPosY"><View name="Graphics3DControl" attach="left right"/></define>
 							<define title="Z:" param="cameraPosZ"><View name="Graphics3DControl" attach="left right"/></define>
 						</Vertical>
 						<Vertical margin="0">
-							<Label title="Camera Orientation"/>
+							<Label title="Orientation"/>
 							<define title="Yaw:" param="cameraYawAngle"><View name="Graphics3DControl" attach="left right"/></define>
 							<define title="Pitch:" param="cameraPitchAngle"><View name="Graphics3DControl" attach="left right"/></define>
 							<define title="Roll:" param="cameraRollAngle"><View name="Graphics3DControl" attach="left right"/></define>

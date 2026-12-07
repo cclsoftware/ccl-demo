@@ -44,12 +44,10 @@
 			<Image name="handle"       image="sliderThumb" />
 		</Style>
 		
-		<Style name="button">
+		<Style name="button" inherit="Standard.Button">
 			<Image name="background.image" image="buttonBackBitmap"/>
 		</Style>
 		
-		<Style name="textbox" />
-
 		<Style name="TextEditor" inherit="Standard.Label">
 			<Font name="textfont" themeid="StandardUI" size="15" linespacing="2"/>
 			<Color name="text.color"       	color="@Main.LabelColor"/>
@@ -356,9 +354,9 @@
 	
 	<Form name="CenterControlsColumn">
 		<Vertical size="10,20,220,1000" margin="10">
-			<ScrollBar name="scroll" tooltip="ScrollBar" width="200"/>
+			<ScrollBar name="scroll" tooltip="ScrollBar" width="200" height="16"/>
 			<Slider name="continuous" options="horizontal bargraph" tooltip="Slider @value[]" width="200"/>
-			<ProgressBar name="continuous" options="horizontal" tooltip="ProgressBar" width="200"/>
+			<ProgressBar name="continuous" options="horizontal" tooltip="ProgressBar" width="200" height="10"/>
 			<Horizontal margin="0" attach="left">
 				<Button name="button" title="Click" tooltip="Button" width="80"/>
 				<Toggle name="check" title="Check" tooltip="Toggle" width="80"/>

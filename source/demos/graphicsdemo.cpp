@@ -64,12 +64,14 @@ class TestView: public UserControl,
 				public ITimerTask
 {
 public:
-	TestView (RectRef size = Rect (), IParameter* performance = nullptr, IParameter* stats = nullptr)
+	TestView (RectRef size = Rect (), IParameter* performance = nullptr, IParameter* stats = nullptr, int textColorId = -1)
 	: UserControl (size),
 	  performance (performance),
 	  stats (stats),
 	  standardFont (getStandardFont ()),
-	  monospacedStandardFont (getMonospacedStandardFont ())
+	  monospacedStandardFont (getMonospacedStandardFont ()),
+	  textBrush (Colors::kBlack),
+	  textColorId (textColorId)
 	{
 		updateTextColor ();
 		System::GetGUI ().addIdleTask (this);
@@ -101,6 +103,7 @@ protected:
 	Font standardFont;
 	Font monospacedStandardFont;
 	SolidBrush textBrush;
+	int textColorId;
 
 	struct PerformanceScope
 	{
@@ -157,8 +160,8 @@ protected:
 
 	void updateTextColor ()
 	{
-		// No, keep it black for now
-		//textBrush.setColor (getTheme ().getThemeColor (ThemeElements::kSelectionTextColor));
+		if(textColorId != -1)
+			textBrush.setColor (getTheme ().getThemeColor (textColorId));
 	}
 };
 
@@ -484,7 +487,8 @@ class TextAlignView: public TestView
 {
 public:
 	TextAlignView (FontRef font, IParameter* _customText)
-	: customText (_customText),
+	: TestView (Rect (), nullptr, nullptr, ThemeElements::kLabelTextColor),
+	  customText (_customText),
 	  font (font),
 	  boxHeight (10)
 	{
@@ -533,8 +537,8 @@ public:
 				{
 					PointF markerFrom (r.left, (r.top + r.bottom) / 2);
 					PointF markerTo (r.right, (r.top + r.bottom) / 2);
-					graphics.drawLine (markerFrom, markerTo, Pen (Color (Colors::kBlack).setAlphaF (0.2)));
-					graphics.drawRect (r, Pen (Colors::kBlack));
+					graphics.drawLine (markerFrom, markerTo, Pen (Color (textBrush.getColor ()).setAlphaF (0.2)));
+					graphics.drawRect (r, Pen (textBrush.getColor ()));
 					RectF bounds, imageBounds;
 					AutoPtr<ITextLayout> textLayout = GraphicsFactory::createTextLayout ();
 
